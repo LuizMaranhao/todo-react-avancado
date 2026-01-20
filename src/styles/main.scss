@@ -1,0 +1,80 @@
+// Variáveis para facilitar a manutenção
+$primary-color: #646cff;
+$bg-dark: #242424;
+$text-light: #ffffff;
+$danger-color: #ff4d4d;
+$success-color: #4caf50;
+
+// Mixin para centralizar itens (reuso de código)
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+body {
+  background-color: $bg-dark;
+  color: $text-light;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  @include flex-center;
+  min-height: 100vh;
+}
+
+.todo-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+
+  input {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #333;
+    color: white;
+    flex: 1;
+
+    &:focus {
+      outline: 2px solid $primary-color;
+    }
+  }
+
+  button {
+    background-color: $primary-color;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: filter 0.2s;
+
+    &:hover {
+      filter: brightness(1.2); // Efeito de brilho ao passar o mouse
+    }
+  }
+}
+    .todo-list {
+  list-style: none;
+  padding: 0;
+
+  .todo-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: #444;
+    margin-bottom: 8px;
+    border-radius: 4px;
+
+    &.completed span {
+      text-decoration: line-through;
+      color: #888;
+    }
+
+    span { cursor: pointer; }
+
+    .delete-btn {
+      background: $danger-color;
+      padding: 4px 8px;
+    }
+  }
+}
